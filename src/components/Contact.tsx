@@ -94,7 +94,7 @@ const Contact = ({ language }: { language: SiteLanguage }) => {
     <motion.section id="contact" variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="section-block">
       <div className="page-container">
         <div className="mx-auto max-w-[600px] text-center">
-          <h2 className="mb-6 text-5xl leading-none text-foreground md:text-7xl">{copy[language].title}</h2>
+          <h2 className="mb-6 text-4xl leading-none text-foreground sm:text-5xl md:text-7xl">{copy[language].title}</h2>
           <p className="mx-auto max-w-xl text-sm font-medium leading-7 text-foreground/80 md:text-base">{copy[language].subtitle}</p>
           <form className="mt-10 space-y-6 rounded-xl border border-border bg-card p-6 text-left md:mt-12 md:p-8" onSubmit={handleSubmit} noValidate>
             <input type="text" name="_gotcha" className="hidden" tabIndex={-1} autoComplete="off" style={{ display: "none" }} />

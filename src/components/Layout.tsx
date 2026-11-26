@@ -12,12 +12,8 @@ const Layout = () => {
   const [language, setLanguage] = useState<SiteLanguage>("fr");
   const [theme, setTheme] = useState<SiteTheme>(() => {
     if (typeof window !== "undefined") {
-      // Force le mode clair au premier chargement (reset unique des anciennes préférences).
-      if (!localStorage.getItem("theme-default-light")) {
-        localStorage.setItem("theme-default-light", "1");
-        localStorage.setItem("theme", "light");
-        return "light";
-      }
+      // Le thème est déjà appliqué avant le rendu par le script inline d'index.html
+      // (migration unique vers le mode clair incluse) ; on se contente de le lire ici.
       return (localStorage.getItem("theme") as SiteTheme) || "light";
     }
     return "light";
